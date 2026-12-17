@@ -1,0 +1,81 @@
+# Tons de roxo
+LAVANDA = (230, 230, 250)
+AMEIXA = (221, 160, 221)
+BERINJELA = (97, 64, 81)
+INDIGO = (75, 0, 130)
+ORQUIDEA = (218, 112, 214)
+ROXO_CLARO = (200, 162, 200)
+
+# Tons de rosa
+ROSA_CLARO = (255, 182, 193)
+ROSA_BEBE = (255, 228, 225)
+ROSA_CHOQUE = (255, 20, 147)
+PINK = (255, 105, 180)
+FRAMBOESA = (227, 11, 92)
+
+# Tons de vermelho
+VINHO = (114, 47, 55)
+CEREJA = (222, 49, 99)
+RUBI = (224, 17, 95)
+CORAL = (255, 127, 80)
+TIJOLO = (178, 34, 34)
+
+# Tons de laranja
+PESSEGO = (255, 218, 185)
+ABOBORA = (255, 117, 24)
+TANGERINA = (242, 133, 0)
+AMBAR = (255, 191, 0)
+CARAMELO = (210, 105, 30)
+
+# Tons de amarelo
+MOSTARDA = (255, 219, 88)
+BAUNILHA = (243, 229, 171)
+LIMAO = (204, 255, 0)
+MILHO = (255, 222, 33)
+CREME = (255, 253, 208)
+
+# Tons de verde
+MENTA = (152, 255, 152)
+ESMERALDA = (80, 200, 120)
+OLIVA = (128, 128, 0)
+MUSGO = (138, 154, 91)
+PISTACHE = (147, 197, 114)
+JADE = (0, 168, 107)
+FLORESTA = (34, 139, 34)
+
+# Tons de azul
+GELO = (224, 255, 255)
+CELESTE = (178, 235, 242)
+SAFIRA = (15, 82, 186)
+ROYAL = (65, 105, 225)
+PETROLEO = (0, 95, 115)
+ANIL = (57, 0, 153)
+OCEANO = (0, 119, 190)
+
+# Tons de marrom
+CHOCOLATE = (123, 63, 0)
+CAFE = (111, 78, 55)
+CANELA = (210, 105, 30)
+AREIA = (194, 178, 128)
+BEGE = (245, 245, 220)
+CASTANHO = (150, 75, 0)
+
+# Tons de cinza
+CHUMBO = (54, 69, 79)
+GRAFITE = (70, 70, 70)
+FUMACA = (245, 245, 245)
+PRATA_CLARO = (220, 220, 220)
+ARDOSIA = (112, 128, 144)
+
+# Cores neon
+NEON_VERDE = (57, 255, 20)
+NEON_AZUL = (31, 81, 255)
+NEON_ROSA = (255, 16, 240)
+NEON_LARANJA = (255, 95, 31)
+NEON_AMARELO = (255, 255, 51)
+
+# Cores escuras para fundos
+FUNDO_NOTURNO = (15, 15, 35)
+FUNDO_AZUL = (10, 25, 60)
+FUNDO_ROXO = (35, 10, 50)
+FUNDO_VERDE = (10, 40, 25)
