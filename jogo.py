@@ -776,7 +776,7 @@ while rodando:
 # Classes com diferentes tipos de armas
 # Tem que adicionar ataque além do foguete
 # Visuais novos para cada classe ou adicionar para o player 2 enquanto não tem as classes pq o querido está igual ao player 1
-
+# sidnvugdnjkdhdhoidrhhihijhjopbfhojhdjdopfdhg
     
     
     
