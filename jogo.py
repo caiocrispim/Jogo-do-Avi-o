@@ -1,11 +1,15 @@
-import pygame, random, cores, inimigos, textos
+import pygame
 pygame.init()
+
 
 # Tela
 LARGURA, ALTURA = 1200, 600
 tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption('Jogo do avião')
 
+
+# Importações
+import random, cores, inimigos, textos
 
 # Relógio
 relogio = pygame.time.Clock()
@@ -165,6 +169,7 @@ while rodando:
                     inimigos.vida_boss = 20
                     estado = escolha_do_player
 
+       
         # Mudando o estado inicio -> partida
         elif evento.type == pygame.MOUSEBUTTONDOWN:
             if botao_inicio_1.collidepoint(pos_mouse):
@@ -174,7 +179,20 @@ while rodando:
                 estado = 'jogando 2 players'
                 escolha_do_player = estado    
 
+           
             # Mudando o estado derrota -> partida
+            
+            # Botão
+            botao_x_d = 425
+            botao_y_d = 350
+            botao_tamanho_x_d = 275
+            botao_tamanho_y_d = 125
+                    
+            botao_d = pygame.Rect(
+            botao_x_d, botao_y_d,
+            botao_tamanho_x_d, botao_tamanho_y_d
+            )
+            
             if botao_d.collidepoint(pos_mouse):
                 inimigos.pos_inimigo_x1 = 1100
                 inimigos.pos_inimigo_x2 = 1100
@@ -188,7 +206,20 @@ while rodando:
                 inimigos.vida_boss = 20
                 estado = escolha_do_player
             
+           
             # Mudando o estado vitória -> partida
+            
+            # Botão
+            botao_x_v = 425
+            botao_y_v = 350
+            botao_tamanho_x_v = 275
+            botao_tamanho_y_v = 125
+                    
+            botao_v = pygame.Rect(
+            botao_x_v, botao_y_v,
+            botao_tamanho_x_v, botao_tamanho_y_v
+            )
+            
             if botao_v.collidepoint(pos_mouse):
                 inimigos.pos_inimigo_x1 = 1100
                 inimigos.pos_inimigo_x2 = 1100
@@ -202,6 +233,20 @@ while rodando:
                 inimigos.vida_boss = 20
                 estado = escolha_do_player
 
+
+            # Mudando o estado pause -> partida
+            
+            # Botão
+            botao_x_p = 450
+            botao_y_p = 350
+            botao_tamanho_x_p = 200
+            botao_tamanho_y_p = 100
+                            
+            botao_p = pygame.Rect(
+            botao_x_p, botao_y_p,
+            botao_tamanho_x_p, botao_tamanho_y_p
+            )
+            
             if botao_p.collidepoint(pos_mouse):
                 estado = escolha_do_player
 
@@ -247,17 +292,6 @@ while rodando:
     if estado == 'derrota':
         tela.blit(bg_derrota, (0,0))
         tela.blit(overlay, (0,0))
-       
-        # Botão
-        botao_x_d = 425
-        botao_y_d = 350
-        botao_tamanho_x_d = 275
-        botao_tamanho_y_d = 125
-                
-        botao_d = pygame.Rect(
-        botao_x_d, botao_y_d,
-        botao_tamanho_x_d, botao_tamanho_y_d
-        )
                 
         pygame.draw.rect(tela, cores.NEON_VERDE, botao_d)
                 
@@ -266,7 +300,8 @@ while rodando:
         # Texto derrota
         tela.blit(tela, (0,0))
         tela.blit(textos.texto_derrota, (400, 70))
-        tela.blit(textos.texto_pontos_vitoria, (500, 175))
+        texto_pontos_derrota = textos.criar_texto_pontos(pontos)
+        tela.blit(textos.texto_pontos_derrota, (500, 175))
 
 
 
@@ -274,17 +309,6 @@ while rodando:
     if estado == 'vitoria':
         tela.blit(bg_vitoria, (0,0))
         tela.blit(overlay, (0,0))
-
-        # Botão
-        botao_x_v = 425
-        botao_y_v = 350
-        botao_tamanho_x_v = 275
-        botao_tamanho_y_v = 125
-               
-        botao_v = pygame.Rect(
-        botao_x_v, botao_y_v,
-        botao_tamanho_x_v, botao_tamanho_y_v
-        )
                 
         pygame.draw.rect(tela, cores.NEON_VERDE, botao_v)
 
@@ -308,17 +332,24 @@ while rodando:
         tela.blit(tela, (0,0))
        
         tela.blit(textos.texto_vitoria, (380, 70))
+        texto_pontos_vitoria = textos.criar_texto_pontos(pontos)
         tela.blit(textos.texto_pontos_vitoria, (500, 175))
         tela.blit(textos.texto_informaçoes, (910, 280))
         
         if escolha_do_player == 'jogando 1 player':
+            texto_kills_foguete_sozinho = textos.texto_kills_foguete_vitoria(kills_foguete)
             tela.blit(textos.texto_kills_foguete_sozinho, (850,350))
+            texto_kills_granada_sozinho = textos.texto_kills_granada_vitoria(kills_granada)
             tela.blit(textos.texto_kills_granada_sozinho, (850,350))
+            texto_uso_escudo_sozinho = textos.texto_uso_escudo_vitoria(uso_escudo)
             tela.blit(textos.texto_uso_escudo_sozinho, (850, 390))
         
         if escolha_do_player == 'jogando 2 players':
+            texto_kills_foguete_junto = textos.texto_kills_foguete_vitoria(kills_foguete)
             tela.blit(textos.texto_kills_foguete_junto, (850,350))
+            texto_kills_granada_junto = textos.texto_kills_granada_vitoria(kills_granada)
             tela.blit(textos.texto_kills_granada_junto, (850,350))
+            texto_uso_escudo_junto = textos.texto_uso_escudo_vitoria(uso_escudo_1, uso_escudo_2)
             tela.blit(textos.texto_uso_escudo_junto, (850, 390))
 
     # Pause
@@ -333,18 +364,6 @@ while rodando:
 
         # Texto pause
         tela.blit(textos.texto_pause, (425, 87))
-
-
-        # Botão
-        botao_x_p = 450
-        botao_y_p = 350
-        botao_tamanho_x_p = 200
-        botao_tamanho_y_p = 100
-                       
-        botao_p = pygame.Rect(
-        botao_x_p, botao_y_p,
-        botao_tamanho_x_p, botao_tamanho_y_p
-        )
 
         pygame.draw.rect(tela, cores.NEON_VERDE, botao_p)
 
@@ -517,8 +536,10 @@ while rodando:
 
 
         # Pontos e escudo
-        tela.blit(textos.texto_pontos, (10, 10))
-        tela.blit(textos.texto_escudo, (10, 50))
+        texto_pontos = textos.mostrar_pontos(pontos)
+        tela.blit(texto_pontos, (10, 10))
+        texto_escudo = textos.texto_uso_escudo(uso_escudo, uso_escudo_1, escolha_do_player)
+        tela.blit(texto_escudo, (10, 50))
 
 
         # Dificultando
@@ -535,6 +556,7 @@ while rodando:
             if vida_boss <= 0:
                 estado = 'vitoria'
 
+            texto_vida_boss = fonte.render(f'Vida do boss: {vida_boss}', True, cores.CHUMBO)
             tela.blit(textos.texto_vida_boss, (400, 10))
 
     
@@ -604,27 +626,27 @@ while rodando:
 
 
         # Desenhando
-        tela.blit(inimigos.inimigo_image1, (pos_inimigo_x1, pos_inimigo_y1))
-        tela.blit(inimigos.inimigo_image2, (pos_inimigo_x2, pos_inimigo_y2))
+        tela.blit(inimigos.inimigo_image1, (inimigos.pos_inimigo_x1, inimigos.pos_inimigo_y1))
+        tela.blit(inimigos.inimigo_image2, (inimigos.pos_inimigo_x2, inimigos.pos_inimigo_y2))
         tela.blit(player_image_1, (pos_player_x_1, pos_player_y_1))
         tela.blit(player_image_2, (pos_player_x_2, pos_player_y_2))
         tela.blit(foguete_image, (pos_foguete_x, pos_foguete_y))
         tela.blit(granada_image, (pos_granada_x, pos_granada_y))
         tela.blit(escudo_image, (pos_escudo_x, pos_escudo_y))
 
-        pos_inimigo_x1 -= 1
-        pos_inimigo_x2 -= 1
+        inimigos.pos_inimigo_x1 -= 1
+        inimigos.pos_inimigo_x2 -= 1
         pos_foguete_x += 3
 
 
         # Resurgimento
-        if pos_inimigo_x1 < 0:
-            pos_inimigo_x1 = 1300
-            pos_inimigo_y1 = random.randint(0, ALTURA - 100)
+        if inimigos.pos_inimigo_x1 < 0:
+            inimigos.pos_inimigo_x1 = 1300
+            inimigos.pos_inimigo_y1 = random.randint(0, ALTURA - 100)
 
-        if pos_inimigo_x2 < 0:
-            pos_inimigo_x2 = 1300
-            pos_inimigo_y2 = random.randint(0, ALTURA - 100)
+        if inimigos.pos_inimigo_x2 < 0:
+            inimigos.pos_inimigo_x2 = 1300
+            inimigos.pos_inimigo_y2 = random.randint(0, ALTURA - 100)
 
         if tempo_atual - ultimo_foguete >= intervalo_foguete:
             ultimo_tiro = tempo_atual
@@ -744,11 +766,12 @@ while rodando:
 
 
         # Pontos e escudo
-        tela.blit(textos.texto_pontos, (10, 10))
-
-        tela.blit(textos.texto_escudo_1, (10, 50))
-
-        tela.blit(textos.texto_escudo_2, (10, 100))
+        texto_pontos = textos.mostrar_pontos(pontos)
+        tela.blit(texto_pontos, (10, 10))
+        texto_escudo_1 = textos.texto_uso_escudo(uso_escudo, uso_escudo_1, escolha_do_player)
+        tela.blit(texto_escudo_1, (10, 50))
+        texto_escudo_2 = textos.texto_uso_escudo_2(uso_escudo_2, escolha_do_player)
+        tela.blit(texto_escudo_2, (10, 100))
         
         
         # Dificultando
@@ -776,7 +799,6 @@ while rodando:
 # Classes com diferentes tipos de armas
 # Tem que adicionar ataque além do foguete
 # Visuais novos para cada classe ou adicionar para o player 2 enquanto não tem as classes pq o querido está igual ao player 1
-# sidnvugdnjkdhdhoidrhhihijhjopbfhojhdjdopfdhg
     
     
     
